@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barber’s Club CDLV | Reserva tu hora</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:#101a2b;color:#f7f3ea;font:17px/1.45 Oswald,'Arial Narrow',sans-serif;padding-bottom:calc(8rem + env(safe-area-inset-bottom))}
+header{text-align:center;padding:calc(2rem + env(safe-area-inset-top)) 1rem 1.6rem;border-bottom:14px solid;border-image:repeating-linear-gradient(90deg,#d7262e 0 22px,#f7f3ea 22px 44px,#2457a6 44px 66px,#f7f3ea 66px 88px) 14}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.1}
+h1{font-size:clamp(2.8rem,13vw,5.5rem);margin:0 0 .3rem;text-shadow:4px 4px 0 #d7262e}
+h2{font-size:1.5rem;margin:0 0 .8rem}
+main{max-width:40rem;margin:auto;padding:0 1rem}
+section{padding:1.8rem 0;border-bottom:1px solid #ffffff2b}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.lista{display:grid;gap:.5rem}
+button,input{font:inherit;color:inherit;min-height:52px;border:2px solid #52627c;border-radius:10px;background:#1a2740}
+button{padding:.5rem;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button[aria-pressed=true]{background:#d7262e;border-color:#fff}
+button:disabled{opacity:.3;text-decoration:line-through}
+:focus-visible{outline:3px solid #f0c24b;outline-offset:2px}
+[data-servicio]{display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;padding:.7rem 1rem}
+[data-servicio] small{display:block;opacity:.75}
+[data-servicio] b{font-size:1.15rem;white-space:nowrap}
+[data-servicio].de-categoria{border-left:8px solid #f0c24b}
+.cats{grid-template-columns:repeat(4,1fr);margin-bottom:.8rem}
+#dias{display:flex;gap:.5rem;overflow-x:auto;padding:4px 2px 10px}
+#dias button{flex:0 0 4.8rem;text-transform:capitalize}
+#horas{margin-top:.8rem}
+input{width:100%;padding:.5rem .8rem}
+#resumen{background:#f7f3ea;color:#101a2b;padding:1rem;border-radius:10px;margin:.8rem 0 0;white-space:pre-line}
+footer{padding:1.5rem 0;opacity:.85}
+footer a{color:#f0c24b;display:inline-block;padding:.5rem 1rem .5rem 0}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#080e19;border-top:3px solid #d7262e;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));text-align:center}
+#wa{display:block;max-width:38rem;margin:.4rem auto 0;padding:.8rem;border-radius:10px;background:#147a40;color:#fff;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<h1>Barber’s Club CDLV</h1>
+<div>Barbería en Ciudad de los Valles. Reserva tu hora por WhatsApp.</div>
+</header>
+<main>
+<noscript><p>Para reservar, abre esta página en Safari o Chrome.</p></noscript>
+<section id="s-barbero"><h2>1. Elige profesional</h2>
+<div class="grid">
+<button type="button" data-barbero="Cualquiera" aria-pressed="true">Cualquiera</button>
+<button type="button" data-barbero="Alexander" aria-pressed="false">Alexander</button>
+<button type="button" data-barbero="Dariana" aria-pressed="false">Dariana</button>
+<button type="button" data-barbero="Renzo" aria-pressed="false">Renzo</button>
+<button type="button" data-barbero="Santiago" aria-pressed="false">Santiago</button>
+<button type="button" data-barbero="Nicole" aria-pressed="false">Nicole</button>
+<button type="button" data-barbero="Jair" aria-pressed="false">Jair</button>
+</div></section>
+<section id="s-servicio"><h2>2. Elige servicio</h2>
+<div class="grid cats">
+<button type="button" data-cat="todos" aria-pressed="true">Todos</button>
+<button type="button" data-cat="corte" aria-pressed="false">Cortes</button>
+<button type="button" data-cat="barba" aria-pressed="false">Barba</button>
+<button type="button" data-cat="rostro" aria-pressed="false">Rostro</button>
+</div>
+<div class="lista">
+<button type="button" data-servicio="Corte de Cabello Premium" data-precio="15000" data-min="45" data-cats="corte" aria-pressed="false"><span>Corte de Cabello Premium<small>45 min</small></span><b>$15.000</b></button>
+<button type="button" data-servicio="Corte de Cabello + Barba Premium" data-precio="22000" data-min="60" data-cats="corte barba" aria-pressed="false"><span>Corte de Cabello + Barba Premium<small>1 hr</small></span><b>$22.000</b></button>
+<button type="button" data-servicio="Premium Barbers Club" data-precio="30000" data-min="90" data-cats="corte barba" aria-pressed="false"><span>Premium Barbers Club<small>1 hr 30 min</small></span><b>$30.000</b></button>
+<button type="button" data-servicio="Perfilado de ceja" data-precio="3000" data-min="5" data-cats="rostro" aria-pressed="false"><span>Perfilado de ceja<small>5 min</small></span><b>$3.000</b></button>
+<button type="button" data-servicio="Barba Premium" data-precio="15000" data-min="30" data-cats="barba" aria-pressed="false"><span>Barba Premium<small>30 min</small></span><b>$15.000</b></button>
+<button type="button" data-servicio="Limpieza Facial" data-precio="15000" data-min="30" data-cats="rostro" aria-pressed="false"><span>Limpieza Facial<small>30 min</small></span><b>$15.000</b></button>
+<button type="button" data-servicio="Corte de cabello Premium + Limpieza Facial" data-precio="22000" data-min="60" data-cats="corte rostro" aria-pressed="false"><span>Corte de cabello Premium + Limpieza Facial<small>1 hr</small></span><b>$22.000</b></button>
+<button type="button" data-servicio="Barba Premium + Limpieza Facial" data-precio="22000" data-min="45" data-cats="barba rostro" aria-pressed="false"><span>Barba Premium + Limpieza Facial<small>45 min</small></span><b>$22.000</b></button>
+</div></section>
+<section id="s-hora"><h2>3. Elige día y hora</h2>
+<div id="dias"></div>
+<div class="grid" id="horas">
+<button type="button" data-hora="10" aria-pressed="false">10:00</button>
+<button type="button" data-hora="11" aria-pressed="false">11:00</button>
+<button type="button" data-hora="12" aria-pressed="false">12:00</button>
+<button type="button" data-hora="13" aria-pressed="false">13:00</button>
+<button type="button" data-hora="14" aria-pressed="false">14:00</button>
+<button type="button" data-hora="15" aria-pressed="false">15:00</button>
+<button type="button" data-hora="16" aria-pressed="false">16:00</button>
+<button type="button" data-hora="17" aria-pressed="false">17:00</button>
+<button type="button" data-hora="18" aria-pressed="false">18:00</button>
+<button type="button" data-hora="19" aria-pressed="false">19:00</button>
+<button type="button" data-hora="20" aria-pressed="false">20:00</button>
+</div></section>
+<section><h2>4. Revisa y envía</h2>
+<input id="nombre" autocomplete="name" placeholder="Tu nombre (opcional)" aria-label="Tu nombre">
+<p id="resumen"></p></section>
+<footer>
+<div>Club Lo Aguirre, Av. Las Flores 19796, Pudahuel</div>
+<div>Lunes a jueves 10:00 a 21:00. Viernes y domingo 10:00 a 18:00. Sábado 10:00 a 20:00.</div>
+<a href="tel:+56981806262">Llamar</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Las%20Flores%2019796%2C%20Pudahuel">Cómo llegar</a>
+<p><small>Propuesta de diseño, no es el sitio oficial. Datos por confirmar con el local.</small></p>
+</footer>
+</main>
+<div class="barra"><div id="aviso" aria-live="polite"></div><a id="wa" href="#" target="_blank" rel="noopener"></a></div>
+<script>
+// HORAS OCUPADAS: 'año-mes-día hora' (todos) o 'Nombre año-mes-día hora'
+const OCUPADAS = [];
+const $ = id => document.getElementById(id);
+const todos = s => document.querySelectorAll(s);
+const p = n => String(n).padStart(2, '0');
+const e = { barbero: 'Cualquiera', servicio: null, fecha: '', hora: null };
+const dia = f => new Date(f + 'T12:00:00');
+const cierre = f => [18, 21, 21, 21, 21, 18, 20][dia(f).getDay()];
+const libre = (f, h) => h < cierre(f) && new Date(f + 'T' + p(h) + ':00:00') > new Date() &&
+  !OCUPADAS.includes(f + ' ' + h + ':00') && !OCUPADAS.includes(e.barbero + ' ' + f + ' ' + h + ':00');
+const marcar = (sel, activo) => todos(sel).forEach(b => b.setAttribute('aria-pressed', String(b === activo)));
+let falta = null;
+
+function actualizar() {
+  let nota = '';
+  todos('[data-hora]').forEach(b => b.disabled = !libre(e.fecha, +b.dataset.hora));
+  if (e.hora !== null && !libre(e.fecha, e.hora)) {
+    nota = 'La hora elegida ya no está disponible. ';
+    e.hora = null;
+    marcar('[data-hora]', null);
+  }
+  const s = e.servicio;
+  const fecha = dia(e.fecha).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
+  const total = s ? '$' + Number(s.precio).toLocaleString('es-CL') : '';
+  falta = !s ? ['s-servicio', 'Elegir servicio']
+    : e.hora === null ? ['s-hora', 'Elegir hora']
+    : e.hora * 60 + +s.min > cierre(e.fecha) * 60 ? ['s-hora', 'Elegir una hora más temprana'] : null;
+  const lineas = 'Profesional: ' + e.barbero +
+    '\nServicio: ' + (s ? s.servicio + ' (' + s.min + ' min)' : 'sin elegir') +
+    '\nDía: ' + fecha +
+    '\nHora: ' + (e.hora === null ? 'sin elegir' : e.hora + ':00') +
+    (s ? '\nTotal: ' + total : '');
+  $('resumen').textContent = lineas;
+  $('aviso').textContent = nota + (falta ? falta[1] + ' para continuar' : total + ', ' + fecha + ', ' + e.hora + ':00. La barbería debe confirmar.');
+  const nombre = $('nombre').value.trim();
+  $('wa').textContent = falta ? falta[1] : 'Pedir hora por WhatsApp';
+  $('wa').href = falta ? '#' + falta[0] : 'https://wa.me/56981806262?text=' +
+    encodeURIComponent('Hola, quiero reservar una hora.' + (nombre ? '\nNombre: ' + nombre : '') + '\n' + lineas);
+}
+
+// Los días se crean una sola vez
+for (let i = 0; i < 14; i++) {
+  const d = new Date();
+  d.setDate(d.getDate() + i);
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.fecha = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  b.textContent = d.toLocaleDateString('es-CL', { weekday: 'short', day: 'numeric' });
+  b.disabled = ![10,11,12,13,14,15,16,17,18,19,20].some(h => libre(b.dataset.fecha, h));
+  b.setAttribute('aria-pressed', 'false');
+  if (!e.fecha && !b.disabled) { e.fecha = b.dataset.fecha; b.setAttribute('aria-pressed', 'true'); }
+  $('dias').append(b);
+}
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (b && !b.disabled) {
+    const d = b.dataset;
+    if (d.barbero) { e.barbero = d.barbero; marcar('[data-barbero]', b); }
+    else if (d.servicio) { e.servicio = d; marcar('[data-servicio]', b); }
+    else if (d.fecha) { e.fecha = d.fecha; marcar('[data-fecha]', b); }
+    else if (d.hora) { e.hora = +d.hora; marcar('[data-hora]', b); }
+    else if (d.cat) {
+      marcar('[data-cat]', b);
+      todos('[data-servicio]').forEach(x => x.classList.toggle('de-categoria', x.dataset.cats.split(' ').includes(d.cat)));
+    }
+    actualizar();
+  } else if (ev.target.closest('#wa')) {
+    actualizar();
+    if (falta) { ev.preventDefault(); $(falta[0]).scrollIntoView(); }
+  }
+});
+$('nombre').addEventListener('input', actualizar);
+actualizar();
+</script>
+</body>
+</html>
